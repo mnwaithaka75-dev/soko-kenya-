@@ -4,9 +4,9 @@
 <main><h2>Karibu sokoni 🇰🇪</h2><input id="q" placeholder="Search products..." oninput="render()">
 <div class="grid" id="grid"></div>
 <h2>Sell on Soko</h2><input id="name" placeholder="Product name"><input id="price" type="number" placeholder="Price KSh"><input id="seller" placeholder="Seller WhatsApp 07XX XXX XXX"><button onclick="add()">Add Product</button>
-<h2>Cart</h2><div id="cart">Cart is empty</div><p><b>M-Pesa:</b> Pay seller number, then send transaction code on WhatsApp.</p></main>
+<h2>Cart</h2><div id="cart">Cart is empty</div><p><b>M-Pesa:</b> Send Money to <b>0707 398 674</b>, then send transaction code on WhatsApp. <br><br><a href="https://wa.me/254707398674?text=Hello%20Soko%20Kenya%20by%20MCAM%2C%20I%20want%20to%20order" style="display:block;text-align:center;background:#25D366;color:#fff;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold">Chat Seller on WhatsApp</a></p></main>
 <script>
-let products=JSON.parse(localStorage.getItem('soko')||'null')||[{name:'Samsung Phone',price:18500,seller:'07XX XXX XXX'},{name:'Sneakers',price:2500,seller:'07XX XXX XXX'},{name:'Kitenge Dress',price:1800,seller:'07XX XXX XXX'},{name:'Sufuria Set',price:3200,seller:'07XX XXX XXX'}];
+let products=JSON.parse(localStorage.getItem('soko')||'null')||[{name:'Samsung Phone',price:18500,seller:'0707 398 674'},{name:'Sneakers',price:2500,seller:'0707 398 674'},{name:'Kitenge Dress',price:1800,seller:'0707 398 674'},{name:'Sufuria Set',price:3200,seller:'0707 398 674'}];
 let cart=[];
 function render(){let q=document.getElementById('q').value.toLowerCase();document.getElementById('grid').innerHTML=products.filter(p=>p.name.toLowerCase().includes(q)).map((p,i)=>`<div class="card"><h3>${p.name}</h3><p class="price">KSh ${p.price}</p><p>Seller: ${p.seller}</p><button onclick="buy(${i})">Add to Cart</button></div>`).join('')}
 function buy(i){cart.push(products[i]);document.getElementById('cart').innerHTML=cart.map(p=>p.name+' - KSh '+p.price).join('<br>')+'<br><b>Total: KSh '+cart.reduce((a,p)=>a+ +p.price,0)+'</b>'}
